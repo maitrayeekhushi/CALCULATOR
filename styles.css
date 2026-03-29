@@ -1,0 +1,134 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f1419;
+  --surface: #1a2332;
+  --surface-elevated: #243044;
+  --text: #e8eef5;
+  --text-muted: #8b9cb3;
+  --accent: #3d9eff;
+  --accent-dim: #2563a8;
+  --op: #ff9f43;
+  --op-hover: #ffb86c;
+  --fn: #5c6b7e;
+  --radius: 16px;
+  --shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 120% 80% at 50% -20%, #1e3a5f 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.app {
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 360px;
+}
+
+.calculator {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.display {
+  padding: 1.75rem 1.25rem 1rem;
+  text-align: right;
+  background: linear-gradient(180deg, var(--surface-elevated) 0%, var(--surface) 100%);
+  min-height: 5.5rem;
+}
+
+.display__expression {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  min-height: 1.25rem;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+.display__value {
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1.1;
+  word-break: break-all;
+  letter-spacing: -0.02em;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  padding: 1px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.key {
+  border: none;
+  margin: 0;
+  padding: 1.15rem 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-elevated);
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.key:hover {
+  background: #2d3d52;
+}
+
+.key:active {
+  transform: scale(0.97);
+}
+
+.key--fn {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.key--op {
+  color: var(--op);
+  font-weight: 600;
+}
+
+.key--op:hover {
+  background: rgba(255, 159, 67, 0.15);
+}
+
+.key--equals {
+  background: rgba(61, 158, 255, 0.2);
+  color: var(--accent);
+}
+
+.key--equals:hover {
+  background: rgba(61, 158, 255, 0.35);
+}
+
+.key--wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 380px) {
+  .display__value {
+    font-size: 2rem;
+  }
+
+  .key {
+    padding: 1rem 0.35rem;
+    font-size: 1.2rem;
+  }
+}
